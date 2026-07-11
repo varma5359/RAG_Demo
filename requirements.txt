@@ -1,0 +1,12 @@
+# Required packages:
+pip install groq # LLM API client
+pip install langchain # LLM framework
+pip install langchain-community # Community-contributed modules for LangChain
+pip install langchain-text-splitters # Text splitting utilities for LangChain in chunks
+pip install langchain-huggingface # for LLM 
+pip install chromadb # Vector database for LangChain
+pip install sentence-transformers # for embedding generation
+pip install python-dotenv # for loading environment variables from .env files
+pip install pypdf # read pdf documents
+
+pip install langchain-ollama\

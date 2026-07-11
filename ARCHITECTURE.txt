@@ -1,0 +1,72 @@
+====================================================
+RAG SYSTEM ARCHITECTURE
+====================================================
+
+
+                 DATA INGESTION PIPELINE
+                 (Offline Process)
+
+
+Documents
+(PDF/TXT/Web/Database)
+          |
+          |
+          v
+   Document Loader
+          |
+          |
+          v
+   Text Extraction
+          |
+          |
+          v
+      Chunking
+          |
+          |
+          v
+     Embedding Model
+          |
+          |
+          v
+   Vector Database
+   (Chroma/FAISS/Pinecone)
+
+
+
+====================================================
+
+
+                 RETRIEVAL PIPELINE
+                 (Online Process)
+
+
+User Question
+          |
+          |
+          v
+  Query Embedding
+          |
+          |
+          v
+ Similarity Search
+          |
+          |
+          v
+ Relevant Documents
+          |
+          |
+          v
+ Context Creation
+          |
+          |
+          v
+ Prompt + Context
+          |
+          |
+          v
+        LLM
+     (Groq Llama) # Openai
+          |
+          |
+          v
+      Final Answer
