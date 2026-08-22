@@ -11,17 +11,19 @@ client = Groq(
 )
 
 question = """
-what is the headquarters of Nareshit?
+what is the climate today?
 """
 
 response = client.chat.completions.create(
-    model="llama-3.1-8b-instant",
+    model="openai/gpt-oss-20b",
     messages=[
         {
             "role": "user",
             "content": question
         }
-    ]
+    ],
+    temperature=0
 )
+
 
 print(response.choices[0].message.content)

@@ -1,6 +1,7 @@
 # Required packages:
 pip install groq # LLM API client
 pip install langchain # LLM framework
+pip install langchain-classic # Legacy chain APIs such as RetrievalQA
 pip install langchain-community # Community-contributed modules for LangChain
 pip install langchain-text-splitters # Text splitting utilities for LangChain in chunks
 pip install langchain-huggingface # for LLM 
@@ -10,3 +11,24 @@ pip install python-dotenv # for loading environment variables from .env files
 pip install pypdf # read pdf documents
 
 pip install langchain-ollama\
+
+
+
+
+# rag
+# ----
+
+# 1. indexing
+#   -> collect the data (.txt)
+#   -> load the data (.txt)
+#   -> chunks
+#   -> embedding
+#   -> store in DB
+# 2. retrival/generate
+#    -> query
+#    -> retrival data from db
+#    -> similarity
+#    -> tok-k
+#    -> send to LLM (context + query)
+#    -> Outrput Generate
+

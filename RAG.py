@@ -36,27 +36,27 @@ client = Groq(
 
 # TEXT FILE LOADER
 
-# loader = TextLoader(
-#     r"D:\RAG\source.txt",
-#     encoding="utf-8"
-# )
+loader = TextLoader(
+    r"D:\RAG\Data\source.txt",
+    encoding="utf-8"
+)
 
-# documents = loader.load()
+documents = loader.load()
 
-# print("Document Loaded Successfully")
+print("Document Loaded Successfully")
 
 
 # PDF FILE LOADER
 
-from langchain_community.document_loaders import PyPDFLoader
-pdf_path = r"D:\RAG\invoice_51109362.pdf"
+# from langchain_community.document_loaders import PyPDFLoader
+# pdf_path = r"D:\RAG\invoice_51109362.pdf"
 
 
-loader = PyPDFLoader(pdf_path)
-documents = loader.load()
+# loader = PyPDFLoader(pdf_path)
+# documents = loader.load()
 
-print("PDF Loaded")
-print("Number of pages:", len(documents))
+# print("PDF Loaded")
+# print("Number of pages:", len(documents))
 
 
 
@@ -79,7 +79,7 @@ print("Number of chunks:", len(chunks))
 # ==============================
 
 embedding_model = HuggingFaceEmbeddings(
-    model_name="sentence-transformers/all-MiniLM-L6-v2"
+    model_name="sentence-transformers/all-MiniLM-L6-v2" # 384 dimensions
 )
 
 print("Embedding Model Loaded")
@@ -100,12 +100,12 @@ print("Vector Database Created")
 # Step 5: Retrieve Relevant Documents
 # ==============================
 
-question = "find the gst number?"
+# question = input('Enter your prompt:')
 
 
 results = vector_db.similarity_search(
-    question,
-    k=2
+    "what is Headquter of NareshIT?",
+    k=10
 )
 
 
@@ -131,8 +131,7 @@ Answer the question only using the given context.
 Context:
 {context}
 
-Question:
-{question}
+Question: what is Headquter of NareshIT?
 
 If the answer is not present in the context, say:
 "I don't know based on the provided document."
@@ -140,7 +139,7 @@ If the answer is not present in the context, say:
 
 
 response = client.chat.completions.create(
-    model="llama-3.1-8b-instant",
+    model="openai/gpt-oss-20b",
     messages=[
         {
             "role": "user",
