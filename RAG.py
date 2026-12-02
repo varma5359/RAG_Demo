@@ -21,6 +21,7 @@ from langchain_community.vectorstores import Chroma
 
 from dotenv import load_dotenv
 import os
+from pathlib import Path
 
 load_dotenv()
 groq_api_key = os.getenv("GROQ_API_KEY")
@@ -36,27 +37,24 @@ client = Groq(
 
 # TEXT FILE LOADER
 
-loader = TextLoader(
-    r"D:\RAG\Data\source.txt",
-    encoding="utf-8"
-)
+# source_path = Path(__file__).resolve().parent / "Data" / "source.txt"
+# loader = TextLoader(str(source_path), encoding="utf-8")
 
-documents = loader.load()
+# documents = loader.load()
 
-print("Document Loaded Successfully")
+# print("Document Loaded Successfully")
 
 
 # PDF FILE LOADER
 
-# from langchain_community.document_loaders import PyPDFLoader
-# pdf_path = r"D:\RAG\invoice_51109362.pdf"
+from langchain_community.document_loaders import PyPDFLoader
+pdf_path = Path(__file__).resolve().parent / "Data" / "invoice_51109362.pdf"
 
+loader = PyPDFLoader(pdf_path)
+documents = loader.load()
 
-# loader = PyPDFLoader(pdf_path)
-# documents = loader.load()
-
-# print("PDF Loaded")
-# print("Number of pages:", len(documents))
+print("PDF Loaded")
+print("Number of pages:", len(documents))
 
 
 
@@ -100,12 +98,12 @@ print("Vector Database Created")
 # Step 5: Retrieve Relevant Documents
 # ==============================
 
-# question = input('Enter your prompt:')
+question = input('Enter your prompt:')
 
 
 results = vector_db.similarity_search(
-    "what is Headquter of NareshIT?",
-    k=10
+    question,
+    k=5
 )
 
 
@@ -115,7 +113,7 @@ context = "\n\n".join(
 
 
 print("\nRetrieved Context:")
-print(context)
+# print(context)
 
 
 
@@ -131,7 +129,7 @@ Answer the question only using the given context.
 Context:
 {context}
 
-Question: what is Headquter of NareshIT?
+Question: {question}
 
 If the answer is not present in the context, say:
 "I don't know based on the provided document."

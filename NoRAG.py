@@ -11,7 +11,7 @@ client = Groq(
 )
 
 question = """
-what is the climate today?
+what iis the machine learning?
 """
 
 response = client.chat.completions.create(

@@ -2,6 +2,8 @@
 pip install groq # LLM API client
 pip install langchain # LLM framework
 pip install langchain-classic # Legacy chain APIs such as RetrievalQA
+pip install langchain-groq # Groq chat model integration for the Streamlit app
+pip install langchain-chroma # Chroma vector store integration
 pip install langchain-community # Community-contributed modules for LangChain
 pip install langchain-text-splitters # Text splitting utilities for LangChain in chunks
 pip install langchain-huggingface # for LLM 
@@ -9,6 +11,9 @@ pip install chromadb # Vector database for LangChain
 pip install sentence-transformers # for embedding generation
 pip install python-dotenv # for loading environment variables from .env files
 pip install pypdf # read pdf documents
+pip install docx2txt # read DOCX documents
+pip install beautifulsoup4 # read web pages for URL sources
+pip install pymysql # optional MySQL source
 
 pip install langchain-ollama\
 

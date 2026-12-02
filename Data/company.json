@@ -1,0 +1,21 @@
+[
+  {
+    "company_name": "Northstar Office Supplies",
+    "founded": 2012,
+    "headquarters": "Hyderabad, India",
+    "industry": "Office and workplace supplies",
+    "employee_count": 85,
+    "mission": "Help teams create productive, comfortable workplaces.",
+    "products": ["Office furniture", "Writing supplies", "Printer paper", "Workspace organization"],
+    "customer_support_email": "support@northstar.example",
+    "support_hours": "Monday to Friday, 9:00 AM to 6:00 PM IST"
+  },
+  {
+    "company_name": "Northstar Office Supplies",
+    "policy": "Returns",
+    "return_window_days": 30,
+    "condition": "Items must be unused and in their original packaging.",
+    "refund_processing_days": 7,
+    "shipping": "Customers can request a return through customer support."
+  }
+]
